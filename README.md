@@ -237,3 +237,11 @@ were unreachable.
 3. Stop the run when monitoring is unreachable.
 4. Save only confirmed incidents, and remove the `unknown` entries.
 5. Re-run the evaluation, then improve the metrics and safety policy.
+
+The two main goals, neither built yet:
+
+- Run the whole project inside a cluster, with a Helm chart for each agent. The
+  agents are currently functions in one Python process, so each first needs to be
+  runnable on its own.
+- A CI/CD pipeline that validates changes, starting with the offline tests once
+  the two failing ones are fixed.
