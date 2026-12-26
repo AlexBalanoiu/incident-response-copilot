@@ -238,6 +238,18 @@ were unreachable.
 4. Save only confirmed incidents, and remove the `unknown` entries.
 5. Re-run the evaluation, then improve the metrics and safety policy.
 
+A local model has been chosen to replace Gemini, but the code does not use it
+yet: `qwen3.5:4b` with thinking off and `qwen3-embedding:0.6b` at a 2k context,
+both through Ollama. The choice rests on a test with made-up tool data, not on
+real incidents. The model passed the bar fixed beforehand only on a test that was
+changed after its first round, and only after one scoring rule was relaxed once
+the results were known (35 of 45 before, 39 after; the bar was 36). The test and
+its data are not in this repository. Doubtful diagnoses are to be retried locally
+with thinking on rather than sent to Gemini. Gemini is meant to stay selectable
+per agent; no such setting exists yet. Before the local model can run the critic,
+its replies have to be constrained to a schema: about a third of them could not
+be read.
+
 The two main goals, neither built yet:
 
 - Run the whole project inside a cluster, with a Helm chart for each agent. The
